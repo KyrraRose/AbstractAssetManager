@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class House extends Asset {
      private String address;
      private int condition ,squareFoot ,lotSize;
@@ -62,13 +64,6 @@ public class House extends Asset {
 
         }
         return (valueSQFT*getSquareFoot())+(getLotSize()*.25);
-        /**
-         * / A house's value is determined as
-         * // $180.00 per square foot (excellent)
-         * // $130.00 per square foot (good)
-         * // $90.00 per square foot (fair)
-         * // $80.00 per square foot (poor)
-         * // PLUS 25 cents per square foot of lot size
-         */
+
     }
 }

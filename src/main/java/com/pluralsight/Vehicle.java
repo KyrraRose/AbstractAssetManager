@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 import java.time.LocalDate;
 
 public class Vehicle extends Asset {
@@ -40,19 +42,12 @@ public class Vehicle extends Asset {
         double value = 0, reduction = 1;
         int yearsOld = LocalDate.now().getYear()-getYear();
 
-        switch (yearsOld){
-            case 0,1,2,3:
-                value = super.getValue()-(super.getValue()*(.03*yearsOld));
-                break;
-            case 4,5,6:
-                value = super.getValue()-(super.getValue()*(.06*yearsOld));
-                break;
-            case 7,8,9,10:
-                value = super.getValue()-(super.getValue()*(.08*yearsOld));
-                break;
-            default:
-                value = 1000;
-        }
+        value = switch (yearsOld) {
+            case 0, 1, 2, 3 -> this.originalValue - (this.originalValue * (.03 * yearsOld));
+            case 4, 5, 6 -> this.originalValue - (this.originalValue * (.06 * yearsOld));
+            case 7, 8, 9, 10 -> this.originalValue - (this.originalValue * (.08 * yearsOld));
+            default -> 1000;
+        };
        if (getOdometer()>100000 && !getMakeModel().contains("Honda") && !getMakeModel().contains("Toyota")){
            reduction = .75; //we're returning 75% of the cost
        }

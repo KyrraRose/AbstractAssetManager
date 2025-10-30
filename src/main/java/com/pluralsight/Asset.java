@@ -1,11 +1,13 @@
-public class Asset {
-    protected String description, dateAcquired;
-    protected double originalCost;
+package com.pluralsight;
 
-    public Asset(String description, String dateAcquired, double originalCost) {
+public abstract class Asset {
+    protected String description, dateAcquired;
+    protected double originalValue;
+
+    public Asset(String description, String dateAcquired, double originalValue) {
         this.description = description;
         this.dateAcquired = dateAcquired;
-        this.originalCost = originalCost;
+        this.originalValue = originalValue;
     }
 
     public String getDescription() {
@@ -24,15 +26,13 @@ public class Asset {
         this.dateAcquired = dateAcquired;
     }
 
-    public double getOriginalCost() {
-        return originalCost;
+    public double getOriginalValue() {
+        return originalValue;
     }
 
-    public void setOriginalCost(double originalCost) {
-        this.originalCost = originalCost;
+    public void setOriginalValue(double originalValue) {
+        this.originalValue = originalValue;
     }
 
-    public double getValue(){
-        return getOriginalCost();
-    }
+    public abstract double getValue();
 }
